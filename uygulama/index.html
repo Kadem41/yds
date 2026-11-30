@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4338ca">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YDS 75+">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <title>YDS 75+ Çalışma Stüdyosu</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-badge">YDS</span>
+          <div class="brand-text">
+            <strong>YDS 75+ Stüdyo</strong>
+            <small>A2–B1 → 75+ Köprü Sistemi</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-exam-pill" class="chip-btn chip-accent" title="YDS Sınav Tarihini Ayarla">
+          <span aria-hidden="true">📅</span>
+          <span id="exam-pill-label">Sınav Tarihi</span>
+        </button>
+        <label class="rate-select-wrap" title="Sesli Okuma Hızı">
+          <span aria-hidden="true">🔊</span>
+          <select id="tts-rate-select" class="chip-select" aria-label="Sesli Okuma Hızı">
+            <option value="0.6">0.6x</option>
+            <option value="0.75">0.75x</option>
+            <option value="0.9">0.9x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.15">1.15x</option>
+            <option value="1.3">1.3x</option>
+          </select>
+        </label>
+        <button type="button" id="btn-tts-accent" class="chip-btn" title="İngilizce Aksan Seçimi">
+          <span id="tts-accent-label">US</span>
+        </button>
+        <button type="button" id="btn-theme" class="icon-btn" title="Açık / Koyu Tema" aria-label="Tema Değiştir">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button type="button" id="btn-backup" class="icon-btn" title="İlerlemeyi Yedekle / Yükle (JSON)" aria-label="Yedekle ve Geri Yükle">
+          <span>💾</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <aside class="sidebar" aria-label="Ana Menü">
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-item active" data-view="dashboard">
+            <span class="nav-ico" aria-hidden="true">🏠</span>
+            <span class="nav-label">Genel Bakış</span>
+          </button>
+          <button type="button" class="nav-item" data-view="vocab">
+            <span class="nav-ico" aria-hidden="true">📚</span>
+            <span class="nav-label">Kelime Modülleri</span>
+          </button>
+          <button type="button" class="nav-item" data-view="reading">
+            <span class="nav-ico" aria-hidden="true">📖</span>
+            <span class="nav-label">Okuma Parçaları</span>
+          </button>
+          <button type="button" class="nav-item" data-view="grammar">
+            <span class="nav-ico" aria-hidden="true">🧩</span>
+            <span class="nav-label">Gramer</span>
+          </button>
+          <button type="button" class="nav-item" data-view="qtypes">
+            <span class="nav-ico" aria-hidden="true">🎯</span>
+            <span class="nav-label">Karma Soru Tipleri</span>
+          </button>
+          <button type="button" class="nav-item" data-view="exams">
+            <span class="nav-ico" aria-hidden="true">⏱️</span>
+            <span class="nav-label">Denemeler</span>
+          </button>
+          <button type="button" class="nav-item" data-view="planner">
+            <span class="nav-ico" aria-hidden="true">🗓️</span>
+            <span class="nav-label">Plan &amp; Takvim</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-tip">
+          <strong>Aktif Odak: YDS 75+</strong>
+          <p>Herhangi bir İngilizce metni seçerek alttaki çubuktan tek dokunuşla dinleyip çevirebilirsin.</p>
+          <button type="button" class="btn btn-sm btn-soft" id="sidebar-sync-btn" style="margin-top:8px;width:100%;">📱 Telefona Kur &amp; Eşitle</button>
+        </div>
+      </aside>
+
+      <main id="app-main" class="app-main" tabindex="-1"></main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Mobil Menü">
+      <button type="button" class="bnav-item active" data-view="dashboard">
+        <span class="bnav-ico" aria-hidden="true">🏠</span>
+        <span>Özet</span>
+      </button>
+      <button type="button" class="bnav-item" data-view="vocab">
+        <span class="bnav-ico" aria-hidden="true">📚</span>
+        <span>Kelime</span>
+      </button>
+      <button type="button" class="bnav-item" data-view="reading">
+        <span class="bnav-ico" aria-hidden="true">📖</span>
+        <span>Okuma</span>
+      </button>
+      <button type="button" class="bnav-item" data-view="grammar">
+        <span class="bnav-ico" aria-hidden="true">🧩</span>
+        <span>Gramer</span>
+      </button>
+      <button type="button" class="bnav-item" data-view="qtypes">
+        <span class="bnav-ico" aria-hidden="true">🎯</span>
+        <span>Pratik</span>
+      </button>
+      <button type="button" class="bnav-item" data-view="planner">
+        <span class="bnav-ico" aria-hidden="true">🗓️</span>
+        <span>Plan</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="selection-bar" class="selection-bar hidden" role="region" aria-label="Seçili Metin Araçları"></div>
+
+  <div id="popover-backdrop" class="overlay-backdrop hidden"></div>
+  <section id="word-popover" class="word-popover hidden" role="dialog" aria-modal="true" aria-label="Kelime Detayı"></section>
+
+  <div id="modal-backdrop" class="overlay-backdrop hidden"></div>
+  <section id="app-modal" class="app-modal hidden" role="dialog" aria-modal="true" aria-label="Pencere"></section>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Veri Modülleri -->
+  <script src="./data/registry.js"></script>
+  <script src="./data/vocab-01.js"></script>
+  <script src="./data/vocab-02.js"></script>
+  <script src="./data/vocab-03-04.js"></script>
+  <script src="./data/vocab-05-06.js"></script>
+  <script src="./data/vocab-07-08.js"></script>
+  <script src="./data/vocab-09-10.js"></script>
+  <script src="./data/reading-01.js"></script>
+  <script src="./data/reading-02-04.js"></script>
+  <script src="./data/grammar-diagnostic.js"></script>
+  <script src="./data/grammar-01-05.js"></script>
+  <script src="./data/qtypes-01-02.js"></script>
+  <script src="./data/exam-mini-01.js"></script>
+  <script src="./data/defaults.js"></script>
+
+  <!-- Uygulama Çekirdeği ve Görünümler -->
+  <script src="./js/storage.js"></script>
+  <script src="./js/cloud-sync.js"></script>
+  <script src="./js/selection-tools.js"></script>
+  <script src="./js/view-dashboard.js"></script>
+  <script src="./js/view-vocab.js"></script>
+  <script src="./js/view-reading.js"></script>
+  <script src="./js/view-grammar.js"></script>
+  <script src="./js/view-qtypes.js"></script>
+  <script src="./js/view-exams.js"></script>
+  <script src="./js/view-planner.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
