@@ -41,3 +41,7 @@ Bu çalışma alanı, YDS sınavına hazırlık ve genel İngilizce çalışmala
 - `yds/kelime/cekirdek-seri/` altındaki 20 kelimelik modüllerde anlam grupları, IPA + pratik okunuş ipucu, collocation, kısa okuma parçası (Türkçe çevirisi ve temel gramer notlarıyla), mini test (cevap anahtarı ve açıklamalarıyla) ve Anki `.csv` çıktısı birlikte hazırlanır.
 - `yds/` altında yeni bir kelime modülü, okuma parçası veya gramer testi oluşturulduğunda karşılık gelen JS veri modülü de `uygulama/data/` içine eklenir, `uygulama/index.html` dosyasına bağlanır ve `uygulama/sw.js` önbellek listesine işlenir.
 - Soru çözümleri ve denemelerde doğru cevaplar, kısa çözüm açıklamaları ve yapılan hataların özeti mutlaka eklenir.
+
+## Git ve Commit Kuralları
+
+- Her commit öncesinde yapılan değişikliklere uygun, İngilizce bir commit mesajı önerilir.
