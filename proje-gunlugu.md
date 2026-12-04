@@ -15,7 +15,7 @@ Bu dosya, projede verilen kullanıcı istemlerini (prompt) ve bu istemler doğru
   - **Okuma:** 4/15 parça hazır (`yds/okuma-parcalari/01..04`)
   - **Soru Tipleri:** 2/8 modül hazır (`yds/soru-tipleri/01..02`)
   - **Deneme:** 1/5 deneme hazır (`yds/denemeler/01-mini-deneme-01.md`, 25 soru)
-- **Uygulama (`uygulama/`):** Bilgisayar, Android ve iOS (GitHub Pages) uyumlu PWA v4 aktif. Modüler JS veri dosyaları (`uygulama/data/`), görünüm bileşenleri (`uygulama/js/`), çevrimdışı destek (`sw.js`) ve PWA kurulum yardımcısı (`pwa-install.js`) mevcut. Veriler cihaz bazlı yerel (`localStorage` + JSON yedekleme) tutulur; bulut senkronizasyonu profil sistemi eklenene kadar devre dışı bırakıldı.
+- **Uygulama (`uygulama/`):** Bilgisayar, Android ve iOS (GitHub Pages) uyumlu PWA v5 aktif. Modüler JS veri dosyaları (`uygulama/data/`), görünüm bileşenleri (`uygulama/js/`), çevrimdışı destek (`sw.js`) ve PWA kurulum yardımcısı (`pwa-install.js`) mevcut. Veriler cihaz bazlı yerel (`localStorage` + JSON yedekleme) tutulur; bulut senkronizasyonu profil sistemi eklenene kadar devre dışı bırakıldı.
 - **Aktif Ajan Kuralları (`AGENTS.md`):**
   - Her commit öncesi İngilizce commit mesajı önerilir.
   - Her değişiklik sonrası bu günlük güncellenir.
@@ -35,6 +35,13 @@ Bu dosya, projede verilen kullanıcı istemlerini (prompt) ve bu istemler doğru
 ---
 
 ## Değişiklik ve Prompt Kayıtları
+
+### #005 — 2026-12-04 | iOS Safari Seslendirme (TTS) Uyumluluk Düzeltmesi
+- **Prompt / İstem:** "@[Quote] uyumlu hale getir" (`storage.js içindeki seslendirme motorunu iOS Safari uyumlu hale getirebilirim.`)
+- **Yapılan Değişiklikler:**
+  - `uygulama/js/storage.js`: `window.YDS_TTS` motoru iOS Safari (WebKit) uyumlu hale getirildi — boşta gereksiz `speechSynthesis.cancel()` çağrısı engellendi, yalnızca aktif konuşma varken `cancel()` + 60 ms gecikmeli başlatma eklendi, iOS’ta indirilmemiş/uyumsuz ses seçimini önleyen `pickVoice` mantığı ve `onerror` uyarı bildirimi eklendi.
+  - `uygulama/sw.js`: Önbellek sürümü `yds-studio-v5` olarak güncellendi.
+- **Kararlar / Notlar:** iOS Safari’de kullanıcı dokunuşu bağlamının korunması için boşta iken `synth.speak()` senkron çağrılır; `utter.voice` yalnızca doğrulanmış yerel doğal iOS seslerinde atanır, aksi halde sistem varsayılanına bırakılır.
 
 ### #004 — 2026-12-04 | Bulut Senkronizasyonunun Devre Dışı Bırakılması (Profil Sistemi Öncesi)
 - **Prompt / İstem:** "aslında cihazlar arasında eşitleme işlemş yapamk istemiyorum tam olarak. yalnızca profil bilgisi varsa eşitleme yapmak isityorum. çünkü bağlaancak android teelfon bana ios ise arkadaşıma ait. senkronizasyon işini şimdilik iptal edelim. daha sonra profil sistemi getireceğiz."

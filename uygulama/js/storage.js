@@ -417,6 +417,7 @@
   /* Web Speech API Wrapper */
   var currentUtterance = null;
   var availableVoices = [];
+  var pendingSpeakTimer = null;
 
   function refreshVoices() {
     if ('speechSynthesis' in window && window.speechSynthesis.getVoices) {
@@ -428,49 +429,117 @@
     window.speechSynthesis.onvoiceschanged = refreshVoices;
   }
 
+  function isIosDevice() {
+    if (window.YDS_PWA && typeof window.YDS_PWA.isIos === 'function') {
+      return window.YDS_PWA.isIos();
+    }
+    var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+    var iDevice = /iPhone|iPad|iPod/i.test(ua);
+    var iPadOs = typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    return iDevice || iPadOs;
+  }
+
+  function pickVoice(langCode) {
+    var targetLower = String(langCode || 'en-US').replace('_', '-').toLowerCase();
+    if (!availableVoices || !availableVoices.length) return null;
+
+    if (isIosDevice()) {
+      var preferredMap = {
+        'en-us': ['samantha', 'nicky', 'aaron', 'ava', 'allison', 'alex'],
+        'en-gb': ['daniel', 'martha', 'arthur', 'serena', 'oliver', 'kate']
+      };
+      var preferred = preferredMap[targetLower] || preferredMap['en-us'];
+      var iosVoice = availableVoices.find(function (v) {
+        if (!v || !v.lang || v.localService === false) return false;
+        if (v.lang.replace('_', '-').toLowerCase() !== targetLower) return false;
+        var nameLower = String(v.name || '').toLowerCase();
+        return preferred.some(function (p) { return nameLower.indexOf(p) !== -1; });
+      });
+      return iosVoice || null;
+    }
+
+    return availableVoices.find(function (v) {
+      return v.lang && v.localService !== false && v.lang.replace('_', '-').toLowerCase() === targetLower;
+    }) || availableVoices.find(function (v) {
+      return v.lang && v.lang.replace('_', '-').toLowerCase() === targetLower;
+    }) || availableVoices.find(function (v) {
+      return v.lang && v.lang.replace('_', '-').toLowerCase().indexOf('en') === 0;
+    }) || null;
+  }
+
   window.YDS_TTS = {
     rates: VALID_RATES,
     isSupported: function () {
       return typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
     },
     stop: function () {
+      if (pendingSpeakTimer) {
+        clearTimeout(pendingSpeakTimer);
+        pendingSpeakTimer = null;
+      }
       if (this.isSupported()) {
-        window.speechSynthesis.cancel();
+        var synth = window.speechSynthesis;
+        if (synth.speaking || synth.pending || synth.paused) {
+          synth.cancel();
+        }
       }
       currentUtterance = null;
     },
     speak: function (text, onEnd) {
-      if (!text) return;
+      var cleanText = String(text || '').trim();
+      if (!cleanText) return;
       if (!this.isSupported()) {
         if (window.YDS_UI) window.YDS_UI.showToast('Tarayıcıda sesli okuma desteklenmiyor.');
         return;
       }
+      if (pendingSpeakTimer) {
+        clearTimeout(pendingSpeakTimer);
+        pendingSpeakTimer = null;
+      }
+
       refreshVoices();
-      window.speechSynthesis.cancel();
-      var utter = new SpeechSynthesisUtterance(text);
+      var synth = window.speechSynthesis;
+      var utter = new SpeechSynthesisUtterance(cleanText);
       utter.lang = state.ttsLang || 'en-US';
       utter.rate = Math.max(0.5, Math.min(2.0, Number(state.ttsRate) || 1.0));
+      utter.pitch = 1;
+      utter.volume = 1;
 
-      var targetLower = utter.lang.replace('_', '-').toLowerCase();
-      var voice = availableVoices.find(function (v) {
-        return v.lang && v.lang.replace('_', '-').toLowerCase() === targetLower;
-      }) || availableVoices.find(function (v) {
-        return v.lang && v.lang.replace('_', '-').toLowerCase().indexOf('en') === 0;
-      });
+      var voice = pickVoice(utter.lang);
       if (voice) utter.voice = voice;
 
       utter.onend = function () {
         currentUtterance = null;
         if (typeof onEnd === 'function') onEnd();
       };
-      utter.onerror = function () {
+      utter.onerror = function (ev) {
         currentUtterance = null;
+        if (ev && ev.error && ev.error !== 'canceled' && ev.error !== 'interrupted' && window.YDS_UI) {
+          window.YDS_UI.showToast('Ses çalınamadı (' + ev.error + '). Telefonun sessiz modda olmadığını kontrol edip tekrar dene.');
+        }
         if (typeof onEnd === 'function') onEnd();
       };
-      currentUtterance = utter;
-      window.speechSynthesis.speak(utter);
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
+
+      var wasActive = !!(synth.speaking || synth.pending || synth.paused);
+
+      function startSpeak() {
+        pendingSpeakTimer = null;
+        currentUtterance = utter;
+        synth.speak(utter);
+        if (synth.paused) {
+          synth.resume();
+        }
+      }
+
+      if (wasActive) {
+        synth.cancel();
+        if (isIosDevice()) {
+          pendingSpeakTimer = setTimeout(startSpeak, 60);
+        } else {
+          startSpeak();
+        }
+      } else {
+        startSpeak();
       }
     },
     setRate: function (val) {

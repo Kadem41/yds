@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yds-studio-v4';
+const CACHE_NAME = 'yds-studio-v5';
 
 const ASSETS = [
   './',
