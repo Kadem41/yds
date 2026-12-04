@@ -45,3 +45,10 @@ Bu çalışma alanı, YDS sınavına hazırlık ve genel İngilizce çalışmala
 ## Git ve Commit Kuralları
 
 - Her commit öncesinde yapılan değişikliklere uygun, İngilizce bir commit mesajı önerilir.
+
+## Proje Günlüğü ve Ajan Hafızası
+
+- Proje geçmişi, verilen kullanıcı istemleri (prompt) ve yapılan değişiklikler kök dizindeki `proje-gunlugu.md` dosyasında (en yeni kayıt en üstte olacak şekilde) tutulur.
+- Yeni bir göreve başlayan her ajan, proje bağlamını ve son durumu hatırlamak için önce `proje-gunlugu.md` dosyasının üst kısmını (**Güncel Proje Durumu** ve son kayıtları) kontrol eder.
+- Projede dosya ekleyen, değiştiren veya kural/yapı güncelleyen her kullanıcı isteminin ardından `proje-gunlugu.md` dosyasına şablona uygun yeni bir kayıt eklenir (sıra no, tarih, istem özeti, etkilenen dosyalar ve varsa kritik kararlar).
+- Yeni modül, faz veya uygulama özelliği eklendiğinde `proje-gunlugu.md` başındaki **Güncel Proje Durumu** özeti de güncellenir.

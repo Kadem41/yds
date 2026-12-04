@@ -2,7 +2,7 @@
 
 Bu çalışma alanı (`C:\yds`), **YDS 75+ sınav hazırlığına** yönelik tüm modüler kelime çalışmalarını, okuma parçalarını, gramer taramalarını, çalışma planlarını ve hem bilgisayarda hem Android telefonda (PWA) çalışan interaktif web uygulamasını tek merkezde toplar. *(Genel İngilizce çalışmaları daha sonraki döneme bırakılmıştır; mevcut aktif odak tamamen YDS'dir.)*
 
-Proje kuralları ve içerik standartları için [AGENTS.md](./AGENTS.md) dosyasına bakın.
+Proje kuralları ve içerik standartları için [AGENTS.md](./AGENTS.md), prompt ve değişiklik geçmişi için [proje-gunlugu.md](./proje-gunlugu.md) dosyasına bakın.
 
 ## Hızlı Başlangıç
 
@@ -23,6 +23,7 @@ C:\yds
 ├── index.html                      # GitHub Pages kök yönlendiricisi -> uygulama/
 ├── AGENTS.md
 ├── README.md
+├── proje-gunlugu.md                # Prompt ve değişiklik günlüğü (ajan hafızası)
 ├── uygulama/                       # Bilgisayar + Android PWA interaktif çalışma uygulaması
 │   ├── index.html
 │   ├── styles.css
