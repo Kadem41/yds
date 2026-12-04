@@ -15,7 +15,7 @@ Bu dosya, projede verilen kullanıcı istemlerini (prompt) ve bu istemler doğru
   - **Okuma:** 4/15 parça hazır (`yds/okuma-parcalari/01..04`)
   - **Soru Tipleri:** 2/8 modül hazır (`yds/soru-tipleri/01..02`)
   - **Deneme:** 1/5 deneme hazır (`yds/denemeler/01-mini-deneme-01.md`, 25 soru)
-- **Uygulama (`uygulama/`):** Bilgisayar, Android ve iOS (GitHub Pages) uyumlu PWA v3 aktif. Modüler JS veri dosyaları (`uygulama/data/`), görünüm bileşenleri (`uygulama/js/`), çevrimdışı destek (`sw.js`) ve bulut senkronizasyonu (`cloud-sync.js`) mevcut.
+- **Uygulama (`uygulama/`):** Bilgisayar, Android ve iOS (GitHub Pages) uyumlu PWA v4 aktif. Modüler JS veri dosyaları (`uygulama/data/`), görünüm bileşenleri (`uygulama/js/`), çevrimdışı destek (`sw.js`) ve PWA kurulum yardımcısı (`pwa-install.js`) mevcut. Veriler cihaz bazlı yerel (`localStorage` + JSON yedekleme) tutulur; bulut senkronizasyonu profil sistemi eklenene kadar devre dışı bırakıldı.
 - **Aktif Ajan Kuralları (`AGENTS.md`):**
   - Her commit öncesi İngilizce commit mesajı önerilir.
   - Her değişiklik sonrası bu günlük güncellenir.
@@ -35,6 +35,16 @@ Bu dosya, projede verilen kullanıcı istemlerini (prompt) ve bu istemler doğru
 ---
 
 ## Değişiklik ve Prompt Kayıtları
+
+### #004 — 2026-12-04 | Bulut Senkronizasyonunun Devre Dışı Bırakılması (Profil Sistemi Öncesi)
+- **Prompt / İstem:** "aslında cihazlar arasında eşitleme işlemş yapamk istemiyorum tam olarak. yalnızca profil bilgisi varsa eşitleme yapmak isityorum. çünkü bağlaancak android teelfon bana ios ise arkadaşıma ait. senkronizasyon işini şimdilik iptal edelim. daha sonra profil sistemi getireceğiz."
+- **Yapılan Değişiklikler:**
+  - `uygulama/js/pwa-install.js`: `cloud-sync.js` içindeki Android/iOS PWA kurulum yardımcıları (`window.YDS_PWA`) ayrı dosyaya çıkarıldı.
+  - `uygulama/js/cloud-sync.js`: Kaldırıldı (GitHub Gist tabanlı bulut senkronizasyonu devre dışı bırakıldı).
+  - `uygulama/index.html`, `uygulama/js/app.js`, `uygulama/js/storage.js`: Bulut senkronizasyonu arayüzü, açılış eşitlemesi ve otomatik gönderim kancaları kaldırıldı; yerel JSON yedekleme ve PWA kurulum penceresi korundu.
+  - `uygulama/sw.js`: Önbellek sürümü `yds-studio-v4` olarak güncellendi ve önbellek listesi `pwa-install.js` ile eşitlendi.
+  - `kaynaklar/telefon-ve-github-pages-kurulumu.md`: Bulut senkronizasyonu bölümü kaldırılıp cihaz bazlı yerel saklama ve manuel JSON yedekleme bilgisi eklendi.
+- **Kararlar / Notlar:** Farklı kullanıcıların telefonlarındaki ilerlemelerin birbirine karışmaması için her cihaz bağımsız yerel depolama kullanır; senkronizasyon özelliği ileride profil sistemi ile birlikte yeniden eklenecektir.
 
 ### #003 — 2026-12-04 | Proje Günlüğü ve Ajan Hafıza Kuralının Oluşturulması
 - **Prompt / İstem:** "şu ana kadar ve bundan sonrası için projede verilen promtları ve bu promtlar doğrultuusnda yapılan değişikliklerİ tutan bir günlük tutulsun. özellikle proje üzerinde çalışan ajanların verimli çalışabilmesini ve proje içeriği hatırlayabilmesine katkı sağlansın"

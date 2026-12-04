@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yds-studio-v3';
+const CACHE_NAME = 'yds-studio-v4';
 
 const ASSETS = [
   './',
@@ -25,7 +25,7 @@ const ASSETS = [
   './data/exam-mini-01.js',
   './data/defaults.js',
   './js/storage.js',
-  './js/cloud-sync.js',
+  './js/pwa-install.js',
   './js/selection-tools.js',
   './js/view-dashboard.js',
   './js/view-vocab.js',

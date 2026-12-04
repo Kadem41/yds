@@ -92,9 +92,6 @@
         state.updatedAt = new Date().toISOString();
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (!preserveTimestamp && window.YDS_SYNC && typeof window.YDS_SYNC.scheduleAutoPush === 'function') {
-        window.YDS_SYNC.scheduleAutoPush();
-      }
     } catch (e) {
       // Ignore storage quota errors
     }

@@ -78,20 +78,8 @@
     };
   }
 
-  function formatSyncTime(iso) {
-    if (!iso) return 'Henüz senkronize edilmedi';
-    try {
-      return new Date(iso).toLocaleString('tr-TR');
-    } catch (e) {
-      return iso;
-    }
-  }
-
   function openBackupModal() {
-    var esc = window.YDS_UI.escapeHtml;
     var pwa = window.YDS_PWA;
-    var sync = window.YDS_SYNC;
-    var cfg = sync ? sync.getConfig() : { token: '', gistId: '', autoSync: true, lastSyncedAt: '' };
 
     var installHtml = '';
     if (pwa && pwa.isStandalone()) {
@@ -111,7 +99,7 @@
     }
 
     window.YDS_UI.openModal('' +
-      '<div class="card-header"><h2 class="card-title">Senkronizasyon, Yedek &amp; Telefona Kur</h2><button type="button" class="btn btn-sm btn-ghost" id="m-close">✕</button></div>' +
+      '<div class="card-header"><h2 class="card-title">Telefona Kur &amp; Yerel Yedek</h2><button type="button" class="btn btn-sm btn-ghost" id="m-close">✕</button></div>' +
       '<div class="stack-md">' +
         '<section class="stack-sm">' +
           '<strong>📱 Telefona Kur (iOS &amp; Android PWA)</strong>' +
@@ -119,32 +107,8 @@
         '</section>' +
 
         '<section class="stack-sm" style="border-top:1px solid var(--border);padding-top:12px;">' +
-          '<div class="row-wrap" style="justify-content:space-between;">' +
-            '<strong>☁️ Bulut Senkronizasyonu (Gizli GitHub Gist)</strong>' +
-            '<span class="badge" id="sync-status-badge">' + esc(formatSyncTime(cfg.lastSyncedAt)) + '</span>' +
-          '</div>' +
-          '<p class="word-meta" style="margin:0;">Bilgisayar, Android ve iOS arasında tek tıkla/otomatik eşitleme için yalnızca <code>gist</code> izinli GitHub Token gir. Token sadece bu cihazda kalır, JSON yedeğe veya Gist\'e yüklenmez.</p>' +
-          '<form id="sync-cfg-form" class="stack-sm">' +
-            '<input type="password" class="input" id="sync-token-inp" placeholder="GitHub Token (yalnızca gist izni)" value="' + esc(cfg.token) + '" autocomplete="off">' +
-            '<input type="text" class="input" id="sync-gist-inp" placeholder="Gist ID (boş bırakırsan otomatik bulunur/oluşur)" value="' + esc(cfg.gistId) + '">' +
-            '<label class="row-wrap" style="cursor:pointer;">' +
-              '<input type="checkbox" id="sync-auto-chk" ' + (cfg.autoSync ? 'checked' : '') + '>' +
-              '<span class="word-meta">Değişikliklerde otomatik bulut yedekleme (Otomatik Eşitle)</span>' +
-            '</label>' +
-            '<div class="row-wrap">' +
-              '<button type="submit" class="btn btn-sm btn-primary">Ayarları Kaydet</button>' +
-              '<button type="button" class="btn btn-sm" id="sync-clear-btn">Token\'ı Sil</button>' +
-            '</div>' +
-          '</form>' +
-          '<div class="row-wrap">' +
-            '<button type="button" class="btn btn-sm btn-emerald" id="sync-now-btn">🔄 Akıllı Eşitle</button>' +
-            '<button type="button" class="btn btn-sm btn-soft" id="sync-push-btn">⬆️ Buluta Gönder</button>' +
-            '<button type="button" class="btn btn-sm btn-soft" id="sync-pull-btn">⬇️ Buluttan Al</button>' +
-          '</div>' +
-        '</section>' +
-
-        '<section class="stack-sm" style="border-top:1px solid var(--border);padding-top:12px;">' +
           '<strong>💾 Manuel JSON Yedekleme</strong>' +
+          '<p class="word-meta" style="margin:0;">Tüm ilerleme yalnızca bu cihazda yerel olarak saklanır; farklı telefonların verileri birbirine karışmaz. Profil tabanlı bulut senkronizasyonu ileride eklenecektir.</p>' +
           '<div class="row-wrap">' +
             '<button type="button" class="btn btn-sm btn-primary" id="bk-export">⬇️ JSON Yedek İndir</button>' +
           '</div>' +
@@ -172,70 +136,6 @@
         });
       };
     }
-
-    var syncForm = document.getElementById('sync-cfg-form');
-    if (syncForm && sync) {
-      syncForm.onsubmit = function (e) {
-        e.preventDefault();
-        var nextCfg = {
-          token: document.getElementById('sync-token-inp').value.trim(),
-          gistId: document.getElementById('sync-gist-inp').value.trim(),
-          autoSync: document.getElementById('sync-auto-chk').checked,
-          lastSyncedAt: cfg.lastSyncedAt
-        };
-        sync.saveConfig(nextCfg);
-        window.YDS_UI.showToast('Senkronizasyon ayarları kaydedildi.');
-      };
-    }
-
-    var clearBtn = document.getElementById('sync-clear-btn');
-    if (clearBtn && sync) {
-      clearBtn.onclick = function () {
-        sync.clearConfig();
-        document.getElementById('sync-token-inp').value = '';
-        document.getElementById('sync-gist-inp').value = '';
-        var badge = document.getElementById('sync-status-badge');
-        if (badge) badge.textContent = 'Temizlendi';
-        window.YDS_UI.showToast('Bulut token bilgisi bu cihazdan silindi.');
-      };
-    }
-
-    function runSyncAction(fn, label) {
-      if (!sync) return;
-      var tokInp = document.getElementById('sync-token-inp');
-      var gidInp = document.getElementById('sync-gist-inp');
-      var autoChk = document.getElementById('sync-auto-chk');
-      if (tokInp && tokInp.value.trim()) {
-        sync.saveConfig({
-          token: tokInp.value.trim(),
-          gistId: gidInp ? gidInp.value.trim() : '',
-          autoSync: autoChk ? autoChk.checked : true,
-          lastSyncedAt: sync.getConfig().lastSyncedAt
-        });
-      }
-      var badge = document.getElementById('sync-status-badge');
-      if (badge) badge.textContent = 'İşleniyor...';
-      fn().then(function (res) {
-        var updatedCfg = sync.getConfig();
-        if (gidInp && updatedCfg.gistId) gidInp.value = updatedCfg.gistId;
-        if (badge) badge.textContent = formatSyncTime(updatedCfg.lastSyncedAt);
-        state = window.YDS_STORE.getState();
-        applyTheme();
-        updateTopbarChips();
-        navigate(state.uiPrefs.activeView);
-        window.YDS_UI.showToast(label + ' tamamlandı (' + res.action + ').');
-      }).catch(function (err) {
-        if (badge) badge.textContent = 'Hata';
-        window.YDS_UI.showToast(err.message || 'Senkronizasyon başarısız.');
-      });
-    }
-
-    var syncNowBtn = document.getElementById('sync-now-btn');
-    var syncPushBtn = document.getElementById('sync-push-btn');
-    var syncPullBtn = document.getElementById('sync-pull-btn');
-    if (syncNowBtn && sync) syncNowBtn.onclick = function () { runSyncAction(sync.syncNow, 'Akıllı eşitleme'); };
-    if (syncPushBtn && sync) syncPushBtn.onclick = function () { runSyncAction(sync.pushToGist, 'Buluta gönderme'); };
-    if (syncPullBtn && sync) syncPullBtn.onclick = function () { runSyncAction(sync.pullFromGist, 'Buluttan alma'); };
 
     document.getElementById('bk-export').onclick = function () {
       window.YDS_STORE.exportBackup();
@@ -305,8 +205,8 @@
     document.getElementById('btn-exam-pill').onclick = openExamModal;
     document.getElementById('btn-backup').onclick = openBackupModal;
 
-    var sbSyncBtn = document.getElementById('sidebar-sync-btn');
-    if (sbSyncBtn) sbSyncBtn.onclick = openBackupModal;
+    var sbInstallBtn = document.getElementById('sidebar-install-btn');
+    if (sbInstallBtn) sbInstallBtn.onclick = openBackupModal;
 
     document.getElementById('popover-backdrop').onclick = window.YDS_UI.closePopover;
     document.getElementById('modal-backdrop').onclick = window.YDS_UI.closeModal;
@@ -324,23 +224,6 @@
     }
 
     navigate(state.uiPrefs.activeView || 'dashboard');
-
-    if (window.YDS_SYNC) {
-      var cfg = window.YDS_SYNC.getConfig();
-      if (cfg.token && cfg.autoSync && navigator.onLine !== false) {
-        window.YDS_SYNC.syncNow().then(function (res) {
-          if (res && res.action === 'pulled') {
-            state = window.YDS_STORE.getState();
-            applyTheme();
-            updateTopbarChips();
-            navigate(state.uiPrefs.activeView || 'dashboard');
-            window.YDS_UI.showToast('Buluttan güncel ilerleme senkronize edildi.');
-          }
-        }).catch(function () {
-          // Silent startup sync fallback
-        });
-      }
-    }
   }
 
   window.YDS_APP = {

@@ -1,6 +1,6 @@
-# iOS, Android Kurulumu, GitHub Pages ve Bulut Senkronizasyonu
+# iOS, Android Kurulumu ve GitHub Pages Rehberi
 
-Bu rehber, `C:\yds\uygulama\` içindeki **YDS 75+ Çalışma Stüdyosu**'nu tek bir URL üzerinden yayınlayıp hem **iPhone/iPad (iOS)** hem de **Android** telefonlarına gerçek bir mobil uygulama (PWA) gibi kurmanı ve ilerlemeni cihazlar arasında otomatik eşitlemeni sağlar.
+Bu rehber, `C:\yds\uygulama\` içindeki **YDS 75+ Çalışma Stüdyosu**'nu tek bir URL üzerinden yayınlayıp hem **iPhone/iPad (iOS)** hem de **Android** telefonlarına gerçek bir mobil uygulama (PWA) gibi kurmanı sağlar.
 
 > [!NOTE]
 > Bilgisayarda doğrudan kullanmak istersen sunucuya gerek yoktur: `C:\yds\uygulama\index.html` dosyasını Chrome/Edge üzerinden açabilirsin.
@@ -13,7 +13,7 @@ Yerel `C:\yds` klasöründe Git deposu ve ilk commit hazırlanmıştır. Sadece 
 
 1. [github.com](https://github.com) hesabına giriş yap ve sağ üstten **+ → New repository** seçeneğine tıkla.
 2. **Repository name:** Örneğin `yds-calisma` yaz.
-3. **Visibility:** Ücretsiz GitHub Pages için **Public** seç (*uygulama verilerin tamamen kendi cihazında veya kendi gizli Gist'inde tutulur; depoda kişisel veri bulunmaz*), ardından **Create repository**'ye bas.
+3. **Visibility:** Ücretsiz GitHub Pages için **Public** seç (*uygulama verilerin tamamen kendi cihazının yerel tarayıcı belleğinde tutulur; depoda kişisel veri bulunmaz*), ardından **Create repository**'ye bas.
 4. Bilgisayarında PowerShell açıp şu komutları çalıştır (`KULLANICI_ADIN` yerine kendi GitHub kullanıcı adını yaz):
 
 ```powershell
@@ -47,19 +47,17 @@ git push -u origin main
 
 ---
 
-## Adım 4 — Bilgisayar + Android + iOS Otomatik Bulut Senkronizasyonu (Gizli GitHub Gist)
+## Adım 4 — Yerel Veri Saklama ve Manuel Yedekleme
 
-İlerlemeni (bildiğin kelimeler, SRS kartları, haftalık plan düzenlemelerin, görevlerin, takvim ve deneme geçmişin) üç cihaz arasında **tek tıkla / otomatik** eşitlemek için gizli GitHub Gist senkronizasyonunu açabilirsin:
+Şu aşamada her cihaz (bilgisayar, Android, iOS) kendi çalışma ilerlemesini **yalnızca kendi tarayıcı belleğinde (`localStorage`)** bağımsız olarak saklar. Böylece aynı uygulama bağlantısını farklı kişiler kendi telefonlarından açtığında veriler birbirine karışmaz.
 
-1. GitHub'da sağ üst profil simgene → **Settings** → sol en alttan **Developer settings** → **Personal access tokens → Tokens (classic)** yoluna git.
-2. **Generate new token (classic)** de, yalnızca **`gist`** kutucuğunu işaretle (*başka hiçbir izin gerekmez*), **Generate token**'a bas ve token'ı kopyala.
-3. Uygulamada üst bardaki **💾** (*Yedekle / Eşitle*) simgesine tıkla → **Bulut Senkronizasyonu (Gizli GitHub Gist)** bölümüne token'ı yapıştır ve **Ayarları Kaydet**'e bas.
-4. İlk cihazda **🔄 Akıllı Eşitle** (veya **⬆️ Buluta Gönder**) dediğinde hesabında sana özel **gizli (secret)** bir `yds-studio-sync.json` Gist'i oluşturulur.
-5. Diğer telefonlarına sadece **aynı token**'ı girip **🔄 Akıllı Eşitle** demen yeterlidir — Gist ID otomatik bulunur ve ilerlemen birebir aktarılır.
-   - *(Token sadece cihazının tarayıcısında tutulur; JSON yedeğe veya Gist dosyasına asla yüklenmez.)*
+> [!NOTE]
+> Profil tabanlı bulut senkronizasyonu ilerleyen aşamalarda eklenecektir.
 
-### Manuel Yedek (Token Kullanmak İstemezsen)
-Aynı **💾** menüsündeki **⬇️ JSON Yedek İndir** ve **Yedekten Geri Yükle** araçlarıyla ilerlemeni dosya olarak da cihazlar arasında taşıyabilirsin.
+### Manuel Yedek Alma ve Aktarma
+İstersen üst bardaki **💾** (*Telefona Kur & Yerel Yedek*) simgesinden:
+- **⬇️ JSON Yedek İndir** ile mevcut ilerlemeni dosya olarak kaydedebilir,
+- **Yedekten Geri Yükle (.json)** ile yedeğini geri yükleyebilirsin.
 
 ---
 
